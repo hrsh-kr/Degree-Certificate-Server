@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><title>{{ uni }} - Certificate Portal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);min-height:100vh;display:flex;align-items:center;justify-content:center}
+.card{background:rgba(255,255,255,0.95);padding:40px 35px;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.3);width:420px}
+.card h1{font-size:17px;color:#1a1a2e;text-align:center;margin-bottom:5px}
+.card h2{font-size:13px;color:#666;text-align:center;font-weight:normal;margin-bottom:28px}
+.fg{margin-bottom:16px}
+label{display:block;font-size:12px;font-weight:600;color:#333;margin-bottom:5px}
+input{width:100%;padding:10px 12px;border:2px solid #ddd;border-radius:6px;font-size:14px}
+input:focus{outline:none;border-color:#0f3460}
+button{width:100%;padding:12px;background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#fff;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;margin-top:8px}
+button:hover{opacity:0.9}
+.err{background:#ffe0e0;color:#c00;padding:10px;border-radius:6px;text-align:center;margin-bottom:14px;font-size:13px}
+.info{text-align:center;margin-top:18px;font-size:11px;color:#888}
+</style></head><body>
+<div class="card">
+<h1>{{ uni }}</h1><h2>Degree Certificate Portal ({{ label }})</h2>
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+<form method="POST" action="/authenticate">
+<div class="fg"><label>Roll Number</label><input name="roll_no" placeholder="e.g. 2022198" required></div>
+<div class="fg"><label>Date of Birth</label><input type="date" name="dob" required></div>
+<div class="fg"><label>Home PIN Code</label><input name="pin" placeholder="e.g. 110001" maxlength="6" required></div>
+<button type="submit">Authenticate &amp; Login</button>
+</form>
+<div class="info">Multi-factor authentication: Roll No + Date of Birth + PIN Code</div>
+</div></body></html>

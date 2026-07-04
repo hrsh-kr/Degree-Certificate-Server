@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html><head><title>Verify - {{ uni }}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#f0f2f5;min-height:100vh}
+.nav{background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#fff;padding:14px 28px}.nav h1{font-size:15px}
+.ctr{max-width:600px;margin:36px auto;padding:0 18px}
+.cd{background:#fff;padding:28px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:18px}
+.cd h2{color:#1a1a2e;margin-bottom:18px}
+.fg{margin-bottom:16px}
+label{display:block;font-size:12px;font-weight:600;color:#333;margin-bottom:5px}
+input{width:100%;padding:10px 12px;border:2px solid #ddd;border-radius:6px;font-size:14px}
+input:focus{outline:none;border-color:#0f3460}
+button{padding:11px 28px;background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#fff;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer}
+button:hover{opacity:.9}
+.rc{text-align:center;padding:36px 28px;border-radius:10px;margin-bottom:18px}
+.rc.ok{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid #16a34a}
+.rc.no{background:linear-gradient(135deg,#fef2f2,#fee2e2);border:2px solid #dc2626}
+.rc-icon{font-size:52px;font-weight:700;line-height:1;margin-bottom:12px}
+.rc.ok .rc-icon{color:#15803d}.rc.no .rc-icon{color:#b91c1c}
+.rc-title{font-size:20px;font-weight:700;margin-bottom:8px}
+.rc.ok .rc-title{color:#15803d}.rc.no .rc-title{color:#b91c1c}
+.rc-sub{font-size:13px;color:#555;line-height:1.5}
+.sb{display:inline-block;margin-top:20px;padding:9px 24px;background:#fff;border:1px solid #d1d5db;border-radius:6px;font-size:12px;color:#6b7280;cursor:pointer;transition:all .2s}
+.sb:hover{background:#f3f4f6;color:#374151}
+.sp{display:none;text-align:left;margin-top:18px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:20px;font-size:12px}
+.sp table{width:100%;border-collapse:collapse}
+.sp td{padding:6px 10px;vertical-align:top;border-bottom:1px solid #f3f4f6}
+.sp td:first-child{font-weight:600;color:#374151;white-space:nowrap;width:145px}
+.sp td:last-child{color:#555;word-break:break-all;font-family:'Courier New',monospace;font-size:11px}
+.sp .sl{font-weight:700;color:#1a1a2e;padding-top:14px;font-size:12px;font-family:'Segoe UI',sans-serif;border-bottom:2px solid #e5e7eb}
+.bk{text-align:center;margin-top:18px}.bk a{color:#0f3460;font-size:13px}
+</style>
+<script>function toggleStats(){var p=document.getElementById('sp');var b=document.getElementById('sb');if(!p.style.display||p.style.display==='none'){p.style.display='block';b.textContent='Hide Details';}else{p.style.display='none';b.textContent='Stats for Nerds';}}</script>
+</head><body>
+<div class="nav"><h1>{{ uni }} — Document Verification</h1></div>
+<div class="ctr">
+<div class="cd"><h2>Verify Digital Signature</h2>
+<form method="POST" action="/verify"><div class="fg"><label>Document ID</label>
+<input name="doc_id" placeholder="e.g. IIIT-Delhi-CERTIFICATE-2022198-..." required value="{{ searched_id }}"></div>
+<button type="submit">Verify Signature</button></form></div>
+{% if result is not none %}
+<div class="rc {{ 'ok' if result else 'no' }}">
+<div class="rc-icon">{{ icon|safe }}</div>
+<div class="rc-title">{{ 'SIGNATURE VALID' if result else 'VERIFICATION FAILED' }}</div>
+<div class="rc-sub">{% if result %}This document was issued by {{ uni }} and has not been tampered with.{% else %}Document not found or signature mismatch.{% endif %}</div>
+<div id="sb" class="sb" onclick="toggleStats()">Stats for Nerds</div>
+<div id="sp" class="sp"><table>
+{% if result and doc %}
+<tr><td class="sl" colspan="2">Document Information</td></tr>
+<tr><td>Document ID</td><td>{{ doc.data.doc_id }}</td></tr>
+<tr><td>Type</td><td>{{ doc.type|title }}</td></tr>
+<tr><td>Name</td><td>{{ doc.data.name }}</td></tr>
+<tr><td>Roll Number</td><td>{{ doc.data.roll_no }}</td></tr>
+<tr><td>Program</td><td>{{ doc.data.program }}</td></tr>
+<tr><td>CGPA</td><td>{{ doc.data.cgpa }}</td></tr>
+<tr><td>Issued At</td><td>{{ doc.data.issued_at }}</td></tr>
+<tr><td>Issuer</td><td>{{ doc.data.issuer }}</td></tr>
+<tr><td class="sl" colspan="2">Cryptographic Details</td></tr>
+{% if mode == "manual" %}
+<tr><td>Scheme</td><td>Textbook RSA (128-bit modulus, SHA-256)</td></tr>
+<tr><td>SHA-256 Hash</td><td>{{ data_hash }}</td></tr>
+<tr><td>Hash mod n</td><td>{{ hash_mod_n }}</td></tr>
+<tr><td>Signature</td><td>{{ sig_hex }}</td></tr>
+<tr><td>sig^e mod n</td><td>{{ decrypted_sig }}</td></tr>
+<tr><td>Public Key (e)</td><td>{{ pub_e }}</td></tr>
+<tr><td>Public Key (n)</td><td>{{ pub_n }}</td></tr>
+<tr><td>Match</td><td>sig^e mod n == SHA256(data) mod n → Yes</td></tr>
+{% else %}
+<tr><td>Scheme</td><td>RSA-PSS (2048-bit, SHA-256, MGF1)</td></tr>
+<tr><td>PDF Size</td><td>{{ pdf_size }} bytes</td></tr>
+<tr><td>SHA-256 of PDF</td><td>{{ pdf_hash }}</td></tr>
+<tr><td>Signature (256 B)</td><td>{{ sig_hex }}</td></tr>
+<tr><td>PEM Key</td><td>Available at /publickey/pem</td></tr>
+{% endif %}
+{% else %}
+<tr><td class="sl" colspan="2">Lookup Failed</td></tr>
+<tr><td>Searched ID</td><td>{{ searched_id }}</td></tr>
+<tr><td>Registry</td><td>Not found</td></tr>
+{% if mode == "manual" %}
+<tr><td>Public Key (e)</td><td>{{ pub_e }}</td></tr>
+<tr><td>Public Key (n)</td><td>{{ pub_n }}</td></tr>
+{% else %}
+<tr><td>Algorithm</td><td>RSA-PSS (2048-bit, SHA-256)</td></tr>
+{% endif %}
+{% endif %}</table></div></div>
+{% endif %}
+<div class="bk"><a href="/">Back to portal</a></div></div></body></html>

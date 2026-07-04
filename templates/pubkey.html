@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><title>Public Key - {{ uni }}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#f0f2f5;min-height:100vh}
+.nav{background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#fff;padding:14px 28px}.nav h1{font-size:15px}
+.ctr{max-width:560px;margin:36px auto;padding:0 18px}
+.cd{background:#fff;padding:28px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.cd h2{color:#1a1a2e;margin-bottom:18px}
+.kb{background:#f8f8f8;padding:14px;border-radius:6px;font-family:'Courier New',monospace;font-size:11px;word-break:break-all;margin:14px 0}
+.kb p{margin-bottom:6px}.lb{font-weight:bold;color:#333}
+.inf{font-size:12px;color:#666;margin-top:12px}
+.bk{text-align:center;margin-top:18px}.bk a{color:#0f3460;font-size:13px}
+</style></head><body>
+<div class="nav"><h1>{{ uni }} — Public Key</h1></div>
+<div class="ctr"><div class="cd">
+{% if mode == "manual" %}
+<h2>University RSA Public Key</h2>
+<p class="inf">Use this key to verify digital signatures on issued documents.</p>
+<div class="kb">
+<p><span class="lb">Issuer:</span> {{ issuer }}</p>
+<p><span class="lb">Algorithm:</span> Textbook RSA (128-bit modulus)</p>
+<p><span class="lb">e (exponent):</span> {{ e }}</p>
+<p><span class="lb">n (modulus):</span> {{ n }}</p></div>
+<p class="inf">Verification: SHA-256 of JSON (sorted keys) mod n, then check sig^e mod n equals the hash.</p>
+{% else %}
+<h2>University RSA Public Key (PEM)</h2>
+<p class="inf">Use this key to verify RSA-PSS signatures on issued PDFs.</p>
+<div class="kb"><pre style="white-space:pre-wrap;margin:0">{{ pem }}</pre></div>
+<p class="inf"><a href="/publickey/pem">Download PEM file</a></p>
+<p class="inf">Algorithm: RSA-PSS with SHA-256 and MGF1.</p>
+{% endif %}
+</div><div class="bk"><a href="/">Back to portal</a></div></div></body></html>

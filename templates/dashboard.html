@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><title>Dashboard - {{ student.name }}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#f0f2f5;min-height:100vh}
+.nav{background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:center}
+.nav h1{font-size:15px}.nav a{color:#bbb;text-decoration:none;font-size:13px}.nav a:hover{color:#fff}
+.ctr{max-width:780px;margin:36px auto;padding:0 18px}
+.wel{background:#fff;padding:28px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:22px}
+.wel h2{color:#1a1a2e;margin-bottom:6px}.wel p{color:#666;font-size:13px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cd{background:#fff;padding:24px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.08);text-align:center;transition:transform .2s,box-shadow .2s}
+.cd:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.cd h3{color:#1a1a2e;margin-bottom:8px;font-size:15px}
+.cd p{color:#888;font-size:12px;margin-bottom:16px}
+.cd a{display:inline-block;padding:10px 22px;background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#fff;text-decoration:none;border-radius:6px;font-size:13px;font-weight:600}
+.links{text-align:center;margin-top:22px;font-size:13px}.links a{color:#0f3460;margin:0 8px}
+</style></head><body>
+<div class="nav"><h1>{{ uni }}</h1><a href="/logout">Logout ({{ student.name }})</a></div>
+<div class="ctr">
+<div class="wel"><h2>Welcome, {{ student.name }}</h2>
+<p>Roll Number: {{ roll }} | Program: {{ student.program }} | CGPA: {{ student.cgpa }}</p></div>
+<div class="cards">
+<div class="cd"><h3>Degree Certificate</h3><p>Digitally signed degree certificate in PDF format.</p><a href="/certificate/{{ roll }}">Download PDF</a></div>
+<div class="cd"><h3>Grade Card</h3><p>Digitally signed consolidated grade card in PDF format.</p><a href="/gradecard/{{ roll }}">Download PDF</a></div>
+</div>
+<div class="links"><a href="/verify">Verify a document</a> | <a href="/publickey">Public key</a></div>
+</div></body></html>

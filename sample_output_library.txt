@@ -1,0 +1,79 @@
+--- python3 server.py --mode library ---
+
+
+  Mode: LIBRARY
+
+======================================================================
+  RSA KEY GENERATION (cryptography library, 2048-bit)
+======================================================================
+  Key Size:  2048 bits
+  Exponent:  65537
+  Padding:   PSS (MGF1-SHA256)
+  PEM File:  ca_public_key.pem
+
+----------------------------------------------------------------------
+  SECURE TIMESTAMP (NTP)
+----------------------------------------------------------------------
+  Server: pool.ntp.org
+  Used:   True
+  Time:   2026-04-12 16:21:55 UTC
+
+----------------------------------------------------------------------
+  STUDENT DATABASE
+----------------------------------------------------------------------
+  Roll       Name                     DOB            PIN        CGPA
+  ---------- ------------------------ -------------- ---------- -----
+  2022198    Harsh Kumar              2004-03-15     110001     9.2
+  2022486    Shreyashi Binod Kumar    2004-07-22     201301     9.0
+  2022100    Test Student             2003-01-10     400001     8.5
+
+======================================================================
+  SIGNED DEGREE CERTIFICATE
+======================================================================
+  Student:     Harsh Kumar
+  Roll No:     2022198
+  Document ID: IIIT-Delhi-CERTIFICATE-2022198-8A2DE34A
+  Issued At:   2026-04-12 16:21:55 UTC
+  NTP Server:  pool.ntp.org (secure=True)
+  PDF Size:    2769 bytes
+  Sig Size:    256 bytes
+  Saved:       /Users/hrshkr/Downloads/sem7/2022198_2022486_NSc_A-4_P1/demo_certificate_2022198.pdf
+  Sig:         /Users/hrshkr/Downloads/sem7/2022198_2022486_NSc_A-4_P1/demo_certificate_2022198.pdf.sig
+
+----------------------------------------------------------------------
+  SIGNED GRADE CARD
+----------------------------------------------------------------------
+  Student:     Harsh Kumar
+  Document ID: IIIT-Delhi-GRADECARD-2022198-73BA216F
+  Courses:     8
+  Saved:       /Users/hrshkr/Downloads/sem7/2022198_2022486_NSc_A-4_P1/demo_gradecard_2022198.pdf
+  Sig:         /Users/hrshkr/Downloads/sem7/2022198_2022486_NSc_A-4_P1/demo_gradecard_2022198.pdf.sig
+
+======================================================================
+  SIGNATURE VERIFICATION
+======================================================================
+  Certificate: PASSED
+  Grade Card: PASSED
+
+----------------------------------------------------------------------
+  TAMPER DETECTION
+----------------------------------------------------------------------
+  Original PDF:  2769 bytes
+  Tampered PDF:  2777 bytes
+  Verification:  FAILED (tamper detected)
+
+  Verifying original untampered PDF...
+  Verification:  PASSED
+
+----------------------------------------------------------------------
+  STARTING WEB SERVER
+----------------------------------------------------------------------
+  URL:    http://localhost:5000
+  Login:  Roll=2022198, DOB=2004-03-15, PIN=110001
+  API:    POST /api/certificate | POST /api/verify | GET /api/publickey
+
+ * Serving Flask app 'server'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m

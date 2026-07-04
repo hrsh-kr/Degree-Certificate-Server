@@ -1,0 +1,75 @@
+--- python3 server.py --mode manual ---
+
+
+  Mode: MANUAL
+
+======================================================================
+  RSA KEY GENERATION (from scratch, 128-bit)
+======================================================================
+  Public Key:  e=65537, n=304996776811733319120977402883716874839
+  Private Key: d=39659772830455946186906790322096622993, n=304996776811733319120977402883716874839
+
+----------------------------------------------------------------------
+  SECURE TIMESTAMP (NTP)
+----------------------------------------------------------------------
+  Server: pool.ntp.org
+  Used:   True
+  Time:   2026-04-12 16:21:51 UTC
+
+----------------------------------------------------------------------
+  STUDENT DATABASE
+----------------------------------------------------------------------
+  Roll       Name                     DOB            PIN        CGPA
+  ---------- ------------------------ -------------- ---------- -----
+  2022198    Harsh Kumar              2004-03-15     110001     9.2
+  2022486    Shreyashi Binod Kumar    2004-07-22     201301     9.0
+  2022100    Test Student             2003-01-10     400001     8.5
+
+======================================================================
+  SIGNED DEGREE CERTIFICATE
+======================================================================
+  Student:     Harsh Kumar
+  Roll No:     2022198
+  Document ID: IIIT-Delhi-CERTIFICATE-2022198-50EB086F
+  Issued At:   2026-04-12 16:21:51 UTC
+  NTP Server:  pool.ntp.org (secure=True)
+  Signature:   0x14a2a705759686d034a87fafe90ba8ea...
+  Saved:       /Users/hrshkr/Downloads/sem7/2022198_2022486_NSc_A-4_P1/demo_certificate_2022198.pdf
+
+----------------------------------------------------------------------
+  SIGNED GRADE CARD
+----------------------------------------------------------------------
+  Student:     Harsh Kumar
+  Document ID: IIIT-Delhi-GRADECARD-2022198-C5FBBCC7
+  Courses:     8
+  Signature:   0x15ea0d8bc30359df242ec9609afb263...
+  Saved:       /Users/hrshkr/Downloads/sem7/2022198_2022486_NSc_A-4_P1/demo_gradecard_2022198.pdf
+
+======================================================================
+  SIGNATURE VERIFICATION
+======================================================================
+  Certificate: PASSED
+  Grade Card: PASSED
+
+----------------------------------------------------------------------
+  TAMPER DETECTION
+----------------------------------------------------------------------
+  Original name: Harsh Kumar
+  Tampered name: Fake Student
+  Verification:  FAILED (tamper detected)
+
+  Verifying original untampered certificate...
+  Verification:  PASSED
+
+----------------------------------------------------------------------
+  STARTING WEB SERVER
+----------------------------------------------------------------------
+  URL:    http://localhost:5000
+  Login:  Roll=2022198, DOB=2004-03-15, PIN=110001
+  API:    POST /api/certificate | POST /api/verify | GET /api/publickey
+
+ * Serving Flask app 'server'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
